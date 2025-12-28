@@ -104,11 +104,18 @@ void array_i32_push(Array_i32 *arr, i32 i) {
 i32 array_i32_min(Array_i32* arr) {
   i32 m = INT_MAX;
   for (i32 i = 0; i < arr->length; ++i) {
-    printf("arr->first[i]: %d\n", arr->first[i]);
     if (arr->first[i] < m) {
       m = arr->first[i];
     }
   }
 
   return m;
+}
+
+i32 array_i32_sum(Array_i32* arr) {
+  i32 sum = 0;
+
+  for (i32 i = 0; i < arr->length; ++i) {
+    sum += arr->first[i];
+  }
 }

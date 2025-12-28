@@ -9,5 +9,8 @@ i32 main(i32 argc, char **argv) {
     array_i32_push(&arr, i);
   }
   i32 m = array_i32_min(&arr);
+  i32 sum = array_i32_sum(&arr);
   printf("Arena size: %lu\n", arena.total_bytes);
+  printf("Min item in an array: %d\n", m);
+  printf("Sum of items in an array: %d\n", sum);
 }
