@@ -25,13 +25,15 @@ typedef struct {
 } Array_i32;
 
 
-void ArenaRelease(Arena *arena);
-void ArenaRelease(Arena *arena);
-void array_i32_push(Array_i32 *arr, i32 i);
+
+i32 array_i32_get(Array_i32 *arr, i32 index);
+i32 array_i32_get(Array_i32 *arr, i32 index);
+void ArenaPop(Arena *arena, u64 size);
+i32 array_i32_get(Array_i32 *arr, i32 index);
 void ArenaRelease(Arena *arena);
 void ArenaPop(Arena *arena, u64 size);
 void array_i32_push(Array_i32 *arr, i32 i);
-i32 array_i32_sum(Array_i32* arr);
+i32 array_i32_get(Array_i32 *arr, i32 index);
 Arena ArenaAlloc(u64 size);
 void ArenaRelease(Arena *arena);
 void ArenaClear(Arena *arena);
@@ -39,4 +41,5 @@ void ArenaPop(Arena *arena, u64 size);
 Array_i32 make_array_i32(Arena *arena, u64 size);
 void array_i32_push(Array_i32 *arr, i32 i);
 i32 array_i32_min(Array_i32* arr);
+i32 array_i32_get(Array_i32 *arr, i32 index);
 i32 array_i32_sum(Array_i32* arr);

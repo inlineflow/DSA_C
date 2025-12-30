@@ -1,7 +1,7 @@
 #include <sys/mman.h>
 #include <limits.h>
 #include "base.h"
-
+#include <assert.h>
 
 
 //
@@ -68,7 +68,7 @@ void* ArenaPushZero(Arena *arena, u64 size) {
 
   u8* start = arena->mem + arena->current_byte_pos;
   u8* iter = start + 1;
-  for (i32 i = 0; i < size; ++i) {
+  for (u64 i = 0; i < size; ++i) {
     *iter++ = 0;
   }
 
@@ -103,7 +103,7 @@ void array_i32_push(Array_i32 *arr, i32 i) {
 
 i32 array_i32_min(Array_i32* arr) {
   i32 m = INT_MAX;
-  for (i32 i = 0; i < arr->length; ++i) {
+  for (u64 i = 0; i < arr->length; ++i) {
     if (arr->first[i] < m) {
       m = arr->first[i];
     }
@@ -112,10 +112,22 @@ i32 array_i32_min(Array_i32* arr) {
   return m;
 }
 
+i32 array_i32_get(Array_i32 *arr, i32 index) {
+  #ifdef DEBUG
+  if (index < 0 && index >= arr->length) {
+    assert(1 == 2);
+  }
+  #endif
+
+  return arr->first[index];
+}
+
 i32 array_i32_sum(Array_i32* arr) {
   i32 sum = 0;
 
-  for (i32 i = 0; i < arr->length; ++i) {
-    sum += arr->first[i];
+  for (u64 i = 0; i < arr->length; ++i) {
+    sum += array_i32_get(arr, i);
   }
+
+  return sum;
 }
